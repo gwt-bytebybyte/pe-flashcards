@@ -246,7 +246,7 @@
 <body>
   <header>
     <h1>PE Vocabulary Flashcards</h1>
-    <p class="subtitle">Returns, fund economics, deal structure, and process — click the card to flip.</p>
+    <p class="subtitle">Returns, fund economics, deal structure, process, and the due diligence framework — click the card to flip.</p>
   </header>
   <main>
     <div class="filters" id="filters"></div>
@@ -553,9 +553,9 @@ const DECK = [
   // ---- Process & Diligence ----
   { term: "Due Diligence", category: "Process & Diligence",
     aliases: "DD",
-    headline: "Investigation of a target before close.",
-    def: "Workstreams typically include commercial (market, customers), financial (QoE), legal, tax, IT, ESG, HR, and increasingly data & AI maturity. Done in 4–12 weeks under NDA.",
-    why: "Findings drive bid price, purchase agreement protections, and the 100-day plan." },
+    headline: "Thesis-driven investigation of a target before close.",
+    def: "A set of specialist workstreams run in parallel under a deal lead — commercial, financial (QoE), legal, tax, operational, IT, data & AI, HR/management, ESG, environmental, insurance, and regulatory. Best practice is thesis-led: scope and budget concentrate on the few assumptions the return actually depends on, not a generic checklist. Done in 4–12 weeks under NDA. (See the 'Due Diligence Framework' category for the full workstream playbook.)",
+    why: "Findings drive the bid price, purchase-agreement protections (reps, indemnities, escrow), and the 100-day plan. Disciplined DD is as much about deciding what NOT to dig into as what to dig into." },
 
   { term: "Quality of Earnings", category: "Process & Diligence",
     aliases: "QoE",
@@ -646,6 +646,122 @@ const DECK = [
     headline: "Deal not run as a broad auction.",
     def: "Sponsor accesses the seller before a banker is hired or in a narrow, limited process. Truly proprietary deals are rare — 'limited process' is more common.",
     why: "Touted as a source of edge; usually means slightly less competition rather than none." },
+
+  // ---- Due Diligence Framework ----
+  { term: "DD Framework", category: "Due Diligence Framework",
+    aliases: "The DD operating model · Workstreams",
+    headline: "Parallel specialist workstreams that validate one thesis.",
+    def: "Diligence is organized into workstreams run in parallel under a single deal lead: commercial, financial (QoE), legal, tax, operational, IT/technology, data & AI, HR/management, ESG, environmental, insurance, and regulatory/antitrust. Each tests a slice of the investment thesis and feeds three outputs: the IC memo, the bid price, and the 100-day plan.",
+    example: "A software buyout might weight CDD (retention/competition) and Data & AI (disruption risk) heavily, while a manufacturer weights Operational and Environmental DD.",
+    why: "The framework is a menu, not a checklist — what separates good DD from box-ticking is matching the workstream intensity to where the thesis is most fragile." },
+
+  { term: "DD Strategy / Scoping", category: "Due Diligence Framework",
+    aliases: "Thesis-led diligence · Scoping memo",
+    headline: "Decide where to spend diligence dollars before you start.",
+    def: "Write down the 3–5 assumptions the return depends on (e.g., 'organic growth holds at 8%', 'retention stays above 95%', 'the add-on pipeline is real'), then concentrate scope, budget, and the best people on testing exactly those. Lower-risk areas get light coverage. A short scoping memo aligns the deal team and external advisors on day one and sets pre-agreed kill criteria.",
+    why: "Budgets are finite and the exclusivity clock is short — prioritization is the whole game. Teams that diligence everything equally run out of time and money before pressure-testing what actually matters." },
+
+  { term: "Commercial DD", category: "Due Diligence Framework",
+    aliases: "CDD",
+    headline: "Is the market — and the company's position in it — as good as the thesis assumes?",
+    def: "Outside-in study of market size and growth, competitive dynamics, customer needs, win/loss drivers, pricing power, and defensibility. Typically run by a strategy consultancy and built on primary research — customer interviews, surveys, and expert calls.",
+    why: "Tests the top line, i.e. the revenue assumptions that drive the entire model. The most thesis-critical workstream in growth and platform deals." },
+
+  { term: "Financial DD", category: "Due Diligence Framework",
+    aliases: "FDD · ties to QoE",
+    headline: "Are the reported numbers real, recurring, and clean?",
+    def: "Accounting-led scrub of historical financials: quality of earnings (recurring vs one-time), revenue recognition, margin bridges, customer concentration, working-capital trends, capex needs, and net debt. Produces the Adjusted EBITDA, the normalized working-capital peg, and the net-debt definition.",
+    why: "Feeds the price directly — the net-debt and working-capital pegs flow straight into the equity check at close, and Adjusted EBITDA sets the multiple." },
+
+  { term: "Legal DD", category: "Due Diligence Framework",
+    aliases: "",
+    headline: "What's in the contracts, and what could come back to bite?",
+    def: "Law-firm review of corporate structure, material customer/supplier contracts, change-of-control clauses, litigation, IP ownership, employment matters, real estate, data privacy, and regulatory compliance.",
+    why: "Findings translate directly into purchase-agreement protections — specific reps & warranties, indemnities, escrow, and conditions to close." },
+
+  { term: "Tax DD & Structuring", category: "Due Diligence Framework",
+    aliases: "Tax diligence",
+    headline: "Historical tax exposure plus the optimal ownership structure.",
+    def: "Two jobs: (1) identify historical liabilities — income, sales/VAT, payroll, transfer pricing — and (2) design the acquisition structure for tax-efficient ownership and exit (asset vs stock deal, basis step-up, debt push-down, holdco jurisdiction).",
+    why: "Structure decisions made here are hard to unwind later and can swing after-tax returns by hundreds of bps." },
+
+  { term: "Operational DD", category: "Due Diligence Framework",
+    aliases: "ODD",
+    headline: "Can the business deliver — and where's the operational upside?",
+    def: "Examines manufacturing/service delivery, supply chain, procurement, footprint, capacity, and KPI maturity. Modern ODD also sizes value-creation levers (pricing, procurement savings, footprint consolidation) rather than just flagging risk.",
+    why: "Bridges diligence into the value-creation plan — the levers found here become 100-day-plan workstreams." },
+
+  { term: "IT / Technology DD", category: "Due Diligence Framework",
+    aliases: "Tech DD",
+    headline: "Is the tech stack an asset or a liability?",
+    def: "Assesses systems and architecture, technical debt, cybersecurity posture, scalability, and — in carve-outs — the cost and risk of standing up standalone IT (TSA exit). Sizes the IT capex the plan will require.",
+    why: "Hidden tech debt and cyber gaps are common post-close surprises that quietly consume the value-creation budget." },
+
+  { term: "Data & AI DD", category: "Due Diligence Framework",
+    aliases: "AI diligence",
+    headline: "Data assets, AI maturity, and disruption risk.",
+    def: "Newer workstream: evaluates the quality and uniqueness of the company's proprietary data, its automation/AI maturity, and — critically — whether AI could disrupt the business model (downside) or accelerate the value-creation plan (upside).",
+    why: "Now near-universal. A thesis that ignores whether AI erodes the target's moat is incomplete in almost every sector." },
+
+  { term: "Management / HR DD", category: "Due Diligence Framework",
+    aliases: "People DD · Management assessment",
+    headline: "Is the team able and aligned to execute the plan?",
+    def: "Assessment of key management capability, organizational depth, key-person and retention risk, compensation structures, culture, and the talent gaps the value-creation plan implies. Often includes leadership referencing and psychometric assessment.",
+    why: "PE returns are made by management teams. Identifies who to back, who to upgrade, and how the rollover and incentive plan should be designed." },
+
+  { term: "ESG & Environmental DD", category: "Due Diligence Framework",
+    aliases: "ESG diligence · Phase I/II",
+    headline: "Sustainability risks, governance gaps, and site liabilities.",
+    def: "ESG screens emissions, labor, supply-chain, and governance risks plus value-creation angles. Environmental DD (Phase I/II site assessments) prices contamination and remediation exposure for industrial and real-estate-heavy targets.",
+    why: "Increasingly LP-mandated — many LPs now require ESG diligence and ongoing reporting. Environmental liabilities can be deal-breakers in heavy industry." },
+
+  { term: "Regulatory / Antitrust DD", category: "Due Diligence Framework",
+    aliases: "Merger control · HSR",
+    headline: "Will regulators allow the deal, and is the business compliant?",
+    def: "Assesses merger-control filings (HSR in the US, EU/UK clearance), sector licensing, sanctions/export and anti-bribery compliance. Determines the closing timeline and any divestiture or remedy risk.",
+    why: "Antitrust risk drives the gap between signing and closing — and the reverse break fee the buyer may owe if the deal is blocked." },
+
+  { term: "Voice of Customer", category: "Due Diligence Framework",
+    aliases: "VoC · Customer references",
+    headline: "Primary interviews with the target's customers.",
+    def: "The backbone of CDD: structured calls with current, churned, and prospective customers to validate satisfaction, pricing power, switching costs, share-of-wallet, and net revenue retention. The closest thing to ground truth a buyer gets.",
+    why: "Sellers present their best logos; independent VoC surfaces the churn and pricing reality the CIM omits." },
+
+  { term: "Data Room", category: "Due Diligence Framework",
+    aliases: "VDR · Virtual Data Room",
+    headline: "Secure online repository of target documents for bidders.",
+    def: "Banker-managed room (Datasite, Intralinks, etc.) holding contracts, financials, and corporate records. Access is tracked and the room is populated in stages as a deal advances; all bidder questions route through a logged Q&A tracker.",
+    why: "What's missing from the data room is often as telling as what's in it — gaps and slow answers are diligence signals." },
+
+  { term: "Confirmatory Diligence", category: "Due Diligence Framework",
+    aliases: "Confirmatory DD",
+    headline: "Deep, document-level verification after exclusivity.",
+    def: "Once the LOI grants exclusivity, light pre-bid diligence gives way to full FDD, legal, and tax at the document level to confirm the findings the bid was based on. This is where price 'chips' and retrades originate if reality diverges from the CIM.",
+    why: "Most deal-value erosion happens between LOI and close — confirmatory DD is where it surfaces, for better or worse." },
+
+  { term: "Red Flags & Kill Criteria", category: "Due Diligence Framework",
+    aliases: "Deal breakers",
+    headline: "Findings that re-price — or kill — a deal.",
+    def: "Common red flags: customer/supplier concentration, organic decline masked by M&A, aggressive revenue recognition, undisclosed litigation, key-person dependency, environmental liabilities, cyber exposure, and a model AI could erode. Disciplined teams pre-agree kill criteria during scoping.",
+    why: "Sunk diligence cost is a powerful bias — pre-committed kill criteria stop teams from talking themselves into a bad deal to avoid 'wasting' the spend." },
+
+  { term: "Advisor Management", category: "Due Diligence Framework",
+    aliases: "DD budget · Workstream coordination",
+    headline: "Coordinating and paying for the expert workstreams.",
+    def: "PE firms run most DD through external advisors — strategy consultants (CDD), accountants (FDD/tax), and law firms — coordinated by the deal lead with weekly findings calls. Costs run from the low hundreds of thousands to several million, and are largely sunk if the deal breaks.",
+    why: "Coordination is a real skill: overlapping scopes waste money, gaps between workstreams are where risks hide, and the lead must synthesize, not just collect." },
+
+  { term: "Investment Memo", category: "Due Diligence Framework",
+    aliases: "IC paper · Deal memo",
+    headline: "The document that synthesizes all DD for the Investment Committee.",
+    def: "Pulls every workstream into a single thesis: the value-creation plan, a base/bear/bull model, the key risks with mitigants, returns at the proposed price, and a clear recommendation. The artifact the IC actually votes on.",
+    why: "Writing it forces the deal team to confront the weak points of their own thesis — a strong memo states the bear case honestly rather than burying it." },
+
+  { term: "Value-Creation Diligence", category: "Due Diligence Framework",
+    aliases: "Upside diligence",
+    headline: "Diligencing the upside, not just the downside.",
+    def: "Modern DD sizes and pressure-tests the value-creation levers — pricing, procurement, add-on pipeline, salesforce productivity, digital/data — so the 100-day plan and the VCP are grounded in diligence evidence rather than discovered after close.",
+    why: "Entry-multiple arbitrage and leverage are commoditized; underwritten, diligence-backed operational upside is increasingly where returns are won or lost." },
 ];
 
 // =============================================================
